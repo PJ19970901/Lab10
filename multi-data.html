@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi-Page Data Viewer</title>
+  <link rel="stylesheet" href="poost.css">
+</head>
+<body>
+  <main>
+    <header style="padding:16px 0 0 0;text-align:center;">
+      <img src="https://abs.twimg.com/icons/apple-touch-icon-192x192.png" alt="logo" style="width:48px;height:48px;border-radius:50%;box-shadow:0 1px 6px #ccc;">
+      <h1 style="margin:8px 0 0 0;font-size:2.2em;color:#1da1f2;font-weight:700;">Social Feed & Blog Viewer</h1>
+      <div style="color:#657786;font-size:1.1em;margin-bottom:8px;">แสดงข้อมูลจาก JSONPlaceholder API</div>
+    </header>
+    <nav>
+      <button id="btn-posts">Posts</button>
+      <button id="btn-comments">Comments</button>
+      <button id="btn-albums">Albums</button>
+      <button id="btn-photos">Photos</button>
+      <button id="btn-todos">Todos</button>
+      <button id="btn-users">Users</button>
+    </nav>
+    <div id="data-root" class="loading">เลือกหัวข้อเพื่อแสดงข้อมูล</div>
+  </main>
+  <script>
+    const endpoints = {
+      posts: 'https://jsonplaceholder.typicode.com/posts',
+      comments: 'https://jsonplaceholder.typicode.com/comments',
+      albums: 'https://jsonplaceholder.typicode.com/albums',
+      photos: 'https://jsonplaceholder.typicode.com/photos',
+      todos: 'https://jsonplaceholder.typicode.com/todos',
+      users: 'https://jsonplaceholder.typicode.com/users'
+    };
+    const root = document.getElementById('data-root');
+    const navBtns = {
+      posts: document.getElementById('btn-posts'),
+      comments: document.getElementById('btn-comments'),
+      albums: document.getElementById('btn-albums'),
+      photos: document.getElementById('btn-photos'),
+      todos: document.getElementById('btn-todos'),
+      users: document.getElementById('btn-users')
+    };
+    function setActive(tab) {
+      Object.keys(navBtns).forEach(k => navBtns[k].classList.remove('active'));
+      navBtns[tab].classList.add('active');
+    }
+    async function fetchAndRender(tab) {
+      setActive(tab);
+      root.innerHTML = '<div class="loading">Loading...</div>';
+      const res = await fetch(endpoints[tab]);
+      const data = await res.json();
+      let html = '';
+      if(tab === 'posts') {
+        data.forEach(item => {
+          html += `<div class='item'><div class='title'>${item.title}</div><div class='body'>${item.body}</div></div>`;
+        });
+      } else if(tab === 'comments') {
+        data.forEach(item => {
+          html += `<div class='item'><div class='title'>${item.name} (${item.email})</div><div class='body'>${item.body}</div></div>`;
+        });
+      } else if(tab === 'albums') {
+        data.forEach(item => {
+          html += `<div class='item'><div class='title'>${item.title}</div><div class='body'>Album ID: ${item.id}, User ID: ${item.userId}</div></div>`;
+        });
+      } else if(tab === 'photos') {
+        data.slice(0,100).forEach(item => {
+          html += `<div class='item'><div class='title'>${item.title}</div><img src='${item.thumbnailUrl}' alt='photo' style='margin:8px 0;border-radius:6px;box-shadow:0 1px 6px #ccc;'><div class='body'>Photo ID: ${item.id}, Album ID: ${item.albumId}</div></div>`;
+        });
+        html += `<div class='loading'>แสดง 100 รูปแรกจากทั้งหมด 5000 รูป</div>`;
+      } else if(tab === 'todos') {
+        data.forEach(item => {
+          html += `<div class='item'><div class='title'>${item.title}</div><div class='body'>${item.completed ? '✅ Completed' : '❌ Not completed'} | Todo ID: ${item.id}</div></div>`;
+        });
+      } else if(tab === 'users') {
+        data.forEach(item => {
+          html += `<div class='item'><div class='title'>${item.name} (${item.username})</div><div class='body'>Email: ${item.email}<br>Phone: ${item.phone}<br>Website: ${item.website}<br>Company: ${item.company.name}</div></div>`;
+        });
+      }
+      root.innerHTML = html;
+    }
+    navBtns.posts.onclick = () => fetchAndRender('posts');
+    navBtns.comments.onclick = () => fetchAndRender('comments');
+    navBtns.albums.onclick = () => fetchAndRender('albums');
+    navBtns.photos.onclick = () => fetchAndRender('photos');
+    navBtns.todos.onclick = () => fetchAndRender('todos');
+    navBtns.users.onclick = () => fetchAndRender('users');
+  </script>
+</body>
+</html>

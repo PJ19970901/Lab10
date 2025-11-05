@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Form</title>
+  <link rel="stylesheet" href="20000.css">
+</head>
+<body>
+  <main>
+    <h1>ฟอร์มกรอกข้อมูล Resume</h1>
+    <form>
+      <section>
+        <h2>สรุปเกี่ยวกับตัวเอง</h2>
+        <textarea name="summary" rows="3" placeholder="กรอกสรุปสั้นๆเกี่ยวกับตัวเอง เช่น จุดเด่น ความสนใจ ฯลฯ">นักออกแบบ UX ที่มีความคิดสร้างสรรค์และใส่ใจประสบการณ์ผู้ใช้ มีทักษะการสื่อสารและการทำงานเป็นทีม</textarea>
+      </section>
+      <section>
+        <h2>ข้อมูลส่วนตัว</h2>
+        <label>ชื่อ-นามสกุล<br><input type="text" name="fullname" value="ปาลิตา โสภูเขียว"></label><br>
+        <label>อีเมล<br><input type="email" name="email" value="Palita.sopo@bumail.net"></label><br>
+        <label>เบอร์โทรศัพท์<br><input type="tel" name="phone" value="0821300556"></label>
+      </section>
+      <section>
+        <h2>การศึกษา</h2>
+        <label>ระดับ/สาขา<br><input type="text" name="degree" value="ปริญญาตรี วิทยาการคอมพิวเตอร์"></label><br>
+        <label>สถาบัน<br><input type="text" name="university" value="มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี"></label><br>
+        <label>ปีที่จบ<br><input type="text" name="gradyear" value="2566"></label>
+      </section>
+      <section>
+        <h2>ประสบการณ์ทำงาน</h2>
+        <textarea name="experience" rows="3" placeholder="สรุปประสบการณ์ทำงาน">UX Designer - Degito Bangkok (2566-ปัจจุบัน)
+Intern UX/UI Designer - SCB TechX (2565)</textarea>
+      </section>
+      <section>
+        <h2>ทักษะ</h2>
+        <input type="text" name="skills" value="UX Design, UI Prototyping, Marketing Strategy, HTML, CSS, JavaScript">
+      </section>
+      <section>
+        <h2>ภาษา</h2>
+        <input type="text" name="languages" value="ไทย (ดีมาก), อังกฤษ (ปานกลาง), ญี่ปุ่น (พื้นฐาน)">
+      </section>
+      <section>
+        <h2>บุคคลอ้างอิง</h2>
+        <input type="text" name="reference" value="ศุภณัฐ วีระกูล - UX Lead, Degito Bangkok">
+      </section>
+      <button type="submit">บันทึกข้อมูล</button>
+    </form>
+  </main>
+</body>
+</html>
